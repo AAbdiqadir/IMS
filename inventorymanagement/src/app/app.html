@@ -1,0 +1,130 @@
+<div class="layout">
+  <header>
+    <h1>InventoryManagement Smart Fridge System</h1>
+    <p>Restaurant inventory, expiry, and compliance dashboard</p>
+  </header>
+
+  <section class="card" *ngIf="!token(); else dashboard">
+    <h2>Login</h2>
+    <div class="grid two">
+      <label>
+        Username
+        <input [ngModel]="userName()" (ngModelChange)="userName.set($event)" />
+      </label>
+      <label>
+        Password
+        <input type="password" [ngModel]="password()" (ngModelChange)="password.set($event)" />
+      </label>
+    </div>
+    <button (click)="login()">Sign In</button>
+    <p class="muted">Seeded users: `headchef`, `delivery1`, `worker1`, `hso1`, `server1` (password: `Pass@123`).</p>
+  </section>
+
+  <ng-template #dashboard>
+    <section class="card">
+      <div class="bar">
+        <div>
+          <h2>{{ fullName() }}</h2>
+          <p class="muted">Role: {{ role() }}</p>
+        </div>
+        <button class="ghost" (click)="logout()">Logout</button>
+      </div>
+    </section>
+
+    <section class="card" *ngIf="isHeadChef() || isNormalUser()">
+      <h3>Stock Removal</h3>
+      <div class="grid four">
+        <label>Item ID <input type="number" [ngModel]="removeItemId()" (ngModelChange)="removeItemId.set($event)" /></label>
+        <label>Qty <input type="number" [ngModel]="removeQuantity()" (ngModelChange)="removeQuantity.set($event)" /></label>
+        <label class="span-2">Notes <input [ngModel]="removeNotes()" (ngModelChange)="removeNotes.set($event)" /></label>
+      </div>
+      <button (click)="removeStock()">Record Removal</button>
+    </section>
+
+    <section class="card" *ngIf="isHeadChef() || isDelivery()">
+      <h3>Delivery Entry</h3>
+      <div class="grid four">
+        <label>Item ID <input type="number" [ngModel]="deliveryItemId()" (ngModelChange)="deliveryItemId.set($event)" /></label>
+        <label>Qty <input type="number" [ngModel]="deliveryQuantity()" (ngModelChange)="deliveryQuantity.set($event)" /></label>
+        <label>Expiry <input type="date" [ngModel]="deliveryExpiry()" (ngModelChange)="deliveryExpiry.set($event)" /></label>
+        <label>Notes <input [ngModel]="deliveryNotes()" (ngModelChange)="deliveryNotes.set($event)" /></label>
+      </div>
+      <button (click)="recordDelivery()">Record Delivery</button>
+    </section>
+
+    <section class="card" *ngIf="isHeadChef()">
+      <h3>Automatic Reordering</h3>
+      <button (click)="runWeeklyReorder()">Run Weekly Stock Check</button>
+    </section>
+
+    <section class="card" *ngIf="isHeadChef() || isHSO()">
+      <h3>Alerts</h3>
+      <div class="columns">
+        <div>
+          <h4>Low Stock ({{ lowStockItems().length }})</h4>
+          <ul>
+            <li *ngFor="let item of lowStockItems()">{{ item.name }} - {{ item.quantity }} {{ item.unit }}</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Expiry within 3 days ({{ expiryItems().length }})</h4>
+          <ul>
+            <li *ngFor="let item of expiryItems()">{{ item.name }} - {{ item.expiryDate | date:'mediumDate' }}</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" *ngIf="isHeadChef()">
+      <h3>User Management Snapshot</h3>
+      <table>
+        <thead>
+          <tr><th>User</th><th>Role</th><th>Active</th></tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let user of users()">
+            <td>{{ user.userName }}</td>
+            <td>{{ user.role }}</td>
+            <td>{{ user.isActive ? 'Yes' : 'No' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card" *ngIf="isHeadChef() || isHSO()">
+      <h3>Compliance Report Snapshot</h3>
+      <p class="muted" *ngIf="report()">Generated: {{ report()?.generatedAtUtc | date:'medium' }}</p>
+      <p *ngIf="report()">Stock lines: {{ report()?.currentStock?.length || 0 }}, Activity logs: {{ report()?.userActivityLogs?.length || 0 }}</p>
+    </section>
+
+    <section class="card">
+      <h3>Current Inventory ({{ inventory().length }})</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Qty</th>
+            <th>Min</th>
+            <th>Expiry</th>
+            <th>Supplier</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of inventory()">
+            <td>{{ item.id }}</td>
+            <td>{{ item.name }}</td>
+            <td>{{ item.category }}</td>
+            <td>{{ item.quantity }} {{ item.unit }}</td>
+            <td>{{ item.minimumThreshold }}</td>
+            <td>{{ item.expiryDate | date:'mediumDate' }}</td>
+            <td>{{ item.supplierName }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </ng-template>
+
+  <p class="status">{{ status() }}</p>
+</div>

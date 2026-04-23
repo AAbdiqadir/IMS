@@ -1,0 +1,6 @@
+@bckend_HostAddress = http://localhost:5227
+
+GET {{bckend_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

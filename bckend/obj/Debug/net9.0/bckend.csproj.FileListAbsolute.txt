@@ -340,3 +340,4 @@
 /Users/ahmed_dahir/IMS/bckend/obj/Debug/net9.0/bckend.pdb
 /Users/ahmed_dahir/IMS/bckend/obj/Debug/net9.0/bckend.genruntimeconfig.cache
 /Users/ahmed_dahir/IMS/bckend/obj/Debug/net9.0/ref/bckend.dll
+/Users/ahmed_dahir/IMS/bckend/obj/Debug/net9.0/bckend.sourcelink.json

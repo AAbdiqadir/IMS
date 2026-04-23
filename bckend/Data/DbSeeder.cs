@@ -36,9 +36,9 @@ public static class DbSeeder
 
         var users = new[]
         {
-            new { UserName = "headchef", FullName = "Amara Njeri", Email = "headchef@inventorymanagement.local", Role = UserRole.HeadChef },
-            new { UserName = "delivery1", FullName = "Daniel Otieno", Email = "delivery@inventorymanagement.local", Role = UserRole.DeliveryPerson },
-            new { UserName = "worker1", FullName = "Kevin Mwangi", Email = "worker@inventorymanagement.local", Role = UserRole.NormalUser },
+            new { UserName = "headchef", FullName = "Ahmed Dahir", Email = "headchef@inventorymanagement.local", Role = UserRole.HeadChef },
+            new { UserName = "delivery1", FullName = "Osman Musa", Email = "delivery@inventorymanagement.local", Role = UserRole.DeliveryPerson },
+            new { UserName = "worker1", FullName = "Abdirahman waye", Email = "worker@inventorymanagement.local", Role = UserRole.NormalUser },
             new { UserName = "hso1", FullName = "Grace Achieng", Email = "hso@inventorymanagement.local", Role = UserRole.HealthAndSafetyOfficer },
             new { UserName = "server1", FullName = "Noah Kimani", Email = "server@inventorymanagement.local", Role = UserRole.FoodServer }
         };
